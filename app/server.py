@@ -486,17 +486,30 @@ def leggi_impostazioni():
 
 
 def trova_chrome():
-    for nome in ('google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser'):
+    # Chrome, Chromium, Edge o Brave: tutti sanno stampare in PDF allo stesso modo
+    for nome in ('google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser',
+                 'microsoft-edge', 'microsoft-edge-stable', 'brave-browser', 'brave'):
         p = shutil.which(nome)
         if p:
             return p
-    return None
+    # Su Windows e macOS di solito non sono nel PATH: si guarda dove vengono installati
+    percorsi = []
+    if sys.platform == 'win32':
+        radici = [os.environ.get(v) for v in ('PROGRAMFILES', 'PROGRAMFILES(X86)', 'LOCALAPPDATA')]
+        percorsi = [os.path.join(r, p) for r in radici if r for p in (
+            'Google/Chrome/Application/chrome.exe', 'Chromium/Application/chrome.exe',
+            'Microsoft/Edge/Application/msedge.exe', 'BraveSoftware/Brave-Browser/Application/brave.exe')]
+    elif sys.platform == 'darwin':
+        percorsi = [f'{r}/{n}.app/Contents/MacOS/{n}'
+                    for r in ('/Applications', os.path.expanduser('~/Applications'))
+                    for n in ('Google Chrome', 'Chromium', 'Microsoft Edge', 'Brave Browser')]
+    return next((p for p in percorsi if os.path.isfile(p)), None)
 
 
 def html_a_pdf(html):
     chrome = trova_chrome()
     if not chrome:
-        raise RuntimeError('Chrome o Chromium non trovato: usa Stampa > Salva come PDF dal browser')
+        raise RuntimeError('Chrome, Chromium, Edge o Brave non trovato: usa Stampa > Salva come PDF dal browser')
     import tempfile
     with tempfile.TemporaryDirectory() as tmp:
         src, out = Path(tmp) / 'allegato.html', Path(tmp) / 'allegato.pdf'
