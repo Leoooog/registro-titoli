@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Allegato F · Registro Titoli</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="allegato.css">
+</head>
+<body>
+  <header>
+    <h1><a href="/" class="indietro">Registro Titoli</a> · Allegato F</h1>
+    <div class="azioni">
+      <a class="bottone" href="/" title="Torna all'elenco dei titoli">← Indietro</a>
+      <button id="btn-pdf" class="primario">Scarica PDF</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside>
+      <section class="pannello">
+        <h3>Filtri preimpostati</h3>
+        <div id="preset" class="preset"></div>
+      </section>
+
+      <section class="pannello">
+        <h3>Includi</h3>
+        <div class="opzioni">
+          <label class="check"><input type="checkbox" data-cat="Diploma vecchio ordinamento" checked> Diplomi vecchio ordinamento</label>
+          <label class="check"><input type="checkbox" data-cat="Diploma" checked> Diplomi accademici</label>
+          <label class="check"><input type="checkbox" data-cat="Insegnamento" checked> Titoli didattici</label>
+          <label class="check"><input type="checkbox" data-cat="Servizio banda militare" checked> Servizio in banda militare</label>
+          <label class="check"><input type="checkbox" data-cat="Contratto" checked> Contratti</label>
+          <label class="check"><input type="checkbox" data-cat="Concerto" checked> Concerti</label>
+          <label class="check"><input type="checkbox" data-cat="Concorso" checked> Concorsi</label>
+          <label class="check"><input type="checkbox" data-cat="Banda militare" checked> Bande di Forza Armata / Polizia</label>
+          <label class="check"><input type="checkbox" data-cat="Complesso bandistico" checked> Altri complessi bandistici</label>
+          <label class="check"><input type="checkbox" data-cat="Idoneità banda militare" checked> Idoneità bande militari</label>
+          <label class="check"><input type="checkbox" data-cat="Pubblicazione" checked> Pubblicazioni</label>
+          <label class="check"><input type="checkbox" data-cat="Incisione CD/DVD" checked> Incisioni CD/DVD</label>
+          <label class="check"><input type="checkbox" data-cat="Composizione" checked> Composizioni</label>
+        </div>
+        <h3>Escludi</h3>
+        <div class="opzioni">
+          <label class="check"><input type="checkbox" id="x-progsala"> Programmi di sala (senza attestazione)</label>
+          <label class="check"><input type="checkbox" id="x-senzadoc"> Titoli senza documento</label>
+          <label class="check"><input type="checkbox" id="x-senzaattest"> Concerti senza firmatario dell'attestazione</label>
+          <label class="check"><input type="checkbox" id="x-critici"> Titoli con criticità</label>
+          <label class="check"><input type="checkbox" id="x-nopremio" checked> Concorsi senza premio (es. attestato di merito)</label>
+        </div>
+        <label class="data-limite">Solo titoli conseguiti entro il
+          <input type="date" id="x-entro">
+        </label>
+        <p class="aiuto">Per un bando: la data di scadenza per la presentazione delle domande.</p>
+        <h3>Impostazioni</h3>
+        <div class="posizione"><label class="check"><input type="checkbox" id="x-masterclass"> Masterclass tra i titoli professionali</label>
+          <select id="pos-masterclass" title="Dove metterle nella sezione c)"><option value="fine">alla fine</option><option value="inizio">all'inizio</option></select></div>
+        <div class="posizione"><label class="check"><input type="checkbox" id="x-corsi"> Corsi tra i titoli professionali</label>
+          <select id="pos-corsi" title="Dove metterli nella sezione c)"><option value="fine">alla fine</option><option value="inizio">all'inizio</option></select></div>
+        <p class="aiuto">Non cambia con i filtri preimpostati e resta salvata in questo browser.</p>
+      </section>
+
+      <section class="pannello">
+        <h3>Titoli <span id="conteggio"></span></h3>
+        <p class="aiuto">Le spunte seguono i filtri; puoi cambiarle a mano.</p>
+        <div id="lista"></div>
+      </section>
+
+      <section class="pannello">
+        <h3>Dati del dichiarante</h3>
+        <div id="impostazioni"></div>
+        <button id="btn-salva-imp">Salva dati</button>
+      </section>
+    </aside>
+
+    <main>
+      <div id="foglio" class="foglio"></div>
+    </main>
+  </div>
+
+  <div id="toast"></div>
+  <script src="allegato.js"></script>
+</body>
+</html>

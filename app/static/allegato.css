@@ -1,0 +1,26 @@
+.indietro { color: inherit; text-decoration: none; }
+.indietro:hover { text-decoration: underline; }
+.layout { display: grid; grid-template-columns: 380px 1fr; gap: 18px; align-items: start; }
+aside { position: sticky; top: 10px; max-height: calc(100vh - 20px); overflow: auto; padding-right: 4px; }
+.pannello { background: #fff; border: 1px solid var(--bordo); border-radius: 8px; padding: 10px 14px 12px; margin-bottom: 12px; }
+.pannello h3 { margin: 6px 0 8px; font-size: 14px; color: var(--blu); }
+.opzioni { display: grid; gap: 4px; margin-bottom: 8px; }
+.opzioni .check { font-weight: 400; }
+.preset { display: flex; flex-wrap: wrap; gap: 6px; }
+.preset button { font-size: 12px; padding: 5px 9px; }
+.preset button.attivo { background: var(--blu); color: #fff; border-color: var(--blu); }
+.data-limite { margin-top: 8px; }
+#lista { display: grid; gap: 2px; font-size: 12px; }
+#lista .gruppo { font-weight: 600; color: var(--blu); margin-top: 8px; }
+#lista label { display: flex; gap: 6px; align-items: flex-start; font-weight: 400; font-size: 12px; padding: 2px 0; }
+#lista label input { width: auto; margin-top: 2px; }
+#lista label.manuale { background: #fff8e1; }
+#lista .motivo { color: var(--grigio); }
+#impostazioni label { margin-bottom: 6px; font-weight: 400; font-size: 12px; }
+#btn-salva-imp { margin-top: 4px; }
+
+/* anteprima: stessa resa del PDF */
+.foglio { background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.15); width: 210mm; min-height: 297mm; padding: 18mm 20mm; margin: 0 auto; }
+
+.posizione { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.posizione select { width: auto; padding: 2px 4px; font-size: 12px; }

@@ -1,0 +1,79 @@
+REGISTRO TITOLI
+===============
+
+Un'app che gira solo sul tuo computer, nel browser, per tenere l'elenco dei
+titoli (accademici, professionali, didattici) con i relativi PDF, preparare il
+fascicolo unico dei documenti e compilare l'Allegato F.
+Nessun dato viene inviato su internet (si collega a GitHub solo per cercare
+aggiornamenti).
+
+
+1. COSA SERVE
+-------------
+- Python 3.8 o successivo (obbligatorio)
+    Windows: https://www.python.org/downloads/
+             durante l'installazione spunta "Add python.exe to PATH"
+    macOS:   di solito c'è già; se manca: https://www.python.org/downloads/
+    Linux:   di solito c'è già (pacchetto python3)
+
+- Poppler (consigliato: serve per unire più PDF di un titolo e per creare il
+  fascicolo con i numeri di pagina)
+    Linux (Debian/Ubuntu): sudo apt install poppler-utils
+    macOS (Homebrew):      brew install poppler
+    Windows: scarica lo zip da
+             https://github.com/oschwartz10612/poppler-windows/releases
+             estrailo e aggiungi la sua cartella "Library\bin" al PATH
+  Senza Poppler l'app funziona lo stesso, ma titoli con più PDF e fascicolo
+  danno errore.
+
+- Google Chrome o Chromium (facoltativo: per salvare l'Allegato F in PDF con
+  un clic; altrimenti usa Stampa > Salva come PDF dal browser)
+
+
+2. AVVIO
+--------
+Estrai lo zip in una cartella a tua scelta, poi:
+  Windows: doppio clic su  start.bat       
+  macOS:   doppio clic su  avvia-mac.command
+           (la prima volta: tasto destro > Apri, poi conferma)
+           Se dice che non ha i permessi, apri il Terminale nella cartella e
+           scrivi:  chmod +x avvia.sh avvia-mac.command
+  Linux:   ./avvia.sh   (da terminale nella cartella)
+
+Si apre il browser su http://127.0.0.1:8765
+A ogni avvio, se c'è internet, l'app scarica da sola l'eventuale versione
+nuova (solo il programma: database e PDF non vengono toccati). La versione
+precedente resta in _versione_precedente/. Per disattivare: TITOLI_NO_AGGIORNA=1
+Su macOS, se compare un errore di certificato, esegui "Install
+Certificates.command" nella cartella di Python in Applicazioni.
+
+Per chiudere l'app chiudi la finestra nera (o Ctrl+C nel terminale).
+
+Al primo avvio vai nelle impostazioni e inserisci i tuoi dati (nome, luogo e
+data di nascita, strumento...): servono per l'Allegato F.
+
+
+3. DOVE FINISCONO I DATI
+------------------------
+Tutto resta nella cartella dell'app:
+  titoli.db          il database (a ogni avvio ne viene fatta una copia
+                     titoli.bak.db)
+  01_Accademici/, 02_Professionali/, 03_Didattici/   i PDF dei titoli
+  _Parti/            i PDF originali quando un titolo ne ha più di uno
+  _Fascicolo/        il fascicolo unico e gli Allegati F generati
+  _Sostituiti/       i file tolti o sostituiti (non si cancella mai niente)
+  accessi.log        registro degli accessi all'app
+Per fare un backup copia l'intera cartella.
+
+
+4. OPZIONI (per esperti)
+------------------------
+Variabili d'ambiente:
+  TITOLI_PORT   porta (predefinita 8765)
+  TITOLI_DB     percorso del database (predefinito titoli.db qui)
+  TITOLI_DOCS   cartella dei PDF (predefinita questa cartella)
+  TITOLI_HOST   127.0.0.1 = solo questo computer (predefinito)
+                0.0.0.0   = anche altri dispositivi della rete di casa
+Se apri l'app alla rete, imposta prima una password:
+  cd app
+  python3 server.py --imposta-login UTENTE PASSWORD

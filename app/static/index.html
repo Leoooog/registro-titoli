@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registro Titoli</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Registro Titoli</h1>
+    <div class="azioni">
+      <button id="btn-nuovo" class="primario">+ Nuovo titolo</button>
+      <a class="bottone" href="allegato.html">Allegato F</a>
+      <button id="btn-fascicolo" title="Unisce i PDF in _Fascicolo/Titoli.pdf e ricalcola le pagine">Rigenera fascicolo e pagine</button>
+      <a id="btn-csv" class="bottone" href="/api/export.csv">Esporta CSV</a>
+    </div>
+  </header>
+
+  <section id="riepilogo"></section>
+
+  <section id="filtri">
+    <input id="f-cerca" type="search" placeholder="Cerca titolo, ente, luogo…">
+    <select id="f-sezione"><option value="">Tutte le sezioni</option></select>
+    <select id="f-tipo"><option value="">Tutti i tipi</option></select>
+    <label class="check"><input id="f-critici" type="checkbox"> Solo con criticità</label>
+    <span class="riordina">Riordina <span id="riordina-dove">tutte le sezioni</span>:
+      <button type="button" id="btn-data-asc" title="Dal più vecchio al più recente">Data ↑</button>
+      <button type="button" id="btn-data-desc" title="Dal più recente al più vecchio">Data ↓</button>
+      <small>oppure trascina ⠿</small></span>
+    <label class="check" title="Se tolta, un titolo senza PDF non conta come critico (vale anche per CSV e Allegato F)"><input id="f-doccritico" type="checkbox"> Documento mancante è una criticità</label>
+  </section>
+
+  <table id="tabella">
+    <thead>
+      <tr><th class="maniglia" title="Trascina per riordinare"></th><th>ID</th><th>Tipo</th><th>Titolo</th><th>Ente</th><th>Data</th><th>Pag.</th><th>Doc.</th><th>Criticità</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <dialog id="modale">
+    <form id="modulo" method="dialog">
+      <div class="modale-testa">
+        <h2 id="m-titolo">Nuovo titolo</h2>
+        <button type="button" class="chiudi" id="m-chiudi" aria-label="Chiudi">×</button>
+      </div>
+      <div class="griglia">
+        <label>Sezione <select name="sezione" id="m-sezione"></select></label>
+        <label>Tipo <select name="tipo" id="m-tipo"></select></label>
+      </div>
+      <div id="m-campi"></div>
+
+      <fieldset id="m-doc">
+        <legend>Documenti (PDF)</legend>
+        <div id="m-doc-attuale"></div>
+        <ol id="m-parti" class="parti"></ol>
+        <label class="check spunta"><input type="checkbox" id="m-progsala"> Il documento è un programma di sala (nessuna attestazione firmata): il firmatario non è richiesto</label>
+        <div id="drop" class="drop">Trascina qui uno o più PDF oppure <label class="link">sceglili<input type="file" id="m-file" accept="application/pdf" multiple hidden></label><br><small>Vengono uniti, nell'ordine dell'elenco, in un unico PDF del titolo.</small></div>
+        <ol id="m-nuovi" class="parti nuovi"></ol>
+        <label class="check spunta" id="m-sostituisci-riga" hidden><input type="checkbox" id="m-sostituisci"> Sostituisci i documenti attuali invece di aggiungere (quelli vecchi vanno in <code>_Sostituiti/</code>)</label>
+        <label>Nome del file combinato
+          <div class="nome-file"><span id="m-prefisso">PRO45 - </span><input id="m-nomefile" placeholder="Ente Anno"><span>.pdf</span></div>
+        </label>
+        <p class="aiuto" id="m-file-scelto"></p>
+      </fieldset>
+
+      <p id="m-errore" class="errore"></p>
+      <div class="modale-piede">
+        <button type="button" id="m-annulla">Annulla</button>
+        <button type="submit" class="primario" id="m-salva">Salva</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

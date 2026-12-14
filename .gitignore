@@ -1,0 +1,17 @@
+# Si pubblica solo quello che è elencato qui: database, PDF, password e log restano fuori.
+*
+!.gitignore
+!.gitattributes
+!LEGGIMI.txt
+!avvia.sh
+!avvia-mac.command
+!start.bat
+!pubblica.sh
+!app/
+!app/server.py
+!app/aggiorna.py
+!app/VERSIONE
+!app/static/
+!app/static/*.html
+!app/static/*.js
+!app/static/*.css
