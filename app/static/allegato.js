@@ -342,9 +342,20 @@ function denominazioneBreve(t) {
   return `${parti(t.titolo)[0]} · ${t.ente}`;
 }
 
+// l'anteprima mostra un foglio per pagina: ogni foglio è una finestra sulla colonna corrispondente
+function impagina(html) {
+  const contenitore = $('#foglio');
+  const foglio = i => `<div class="foglio"><div class="finestra"><div class="colonne doc" style="transform: translateX(-${i * 210}mm)">${html}</div></div></div>`;
+  contenitore.innerHTML = foglio(0);
+  const colonne = contenitore.querySelector('.colonne');
+  const passo = colonne.offsetWidth * 210 / 170; // colonna + spazio tra colonne
+  const pagine = Math.max(1, Math.round((colonne.scrollWidth + passo - colonne.offsetWidth) / passo));
+  contenitore.innerHTML = Array.from({ length: pagine }, (_, i) => foglio(i)).join('');
+}
+
 function aggiorna() {
   disegnaLista();
-  $('#foglio').innerHTML = `<div class="doc">${documento()}</div>`;
+  impagina(documento());
 }
 
 function applicaPreset(nome) {

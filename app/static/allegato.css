@@ -20,7 +20,10 @@ aside { position: sticky; top: 10px; max-height: calc(100vh - 20px); overflow: a
 #btn-salva-imp { margin-top: 4px; }
 
 /* anteprima: stessa resa del PDF */
-.foglio { background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.15); width: 210mm; min-height: 297mm; padding: 18mm 20mm; margin: 0 auto; }
+.foglio { box-sizing: border-box; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.15); width: 210mm; height: 297mm; padding: 18mm 20mm 20mm; margin: 0 auto 18px; }
+/* una colonna = l'area stampabile di una pagina (stessi margini di @page), così le interruzioni sono quelle del PDF */
+.finestra { width: 170mm; height: 259mm; overflow: hidden; }
+.colonne { height: 259mm; column-width: 170mm; column-gap: 40mm; column-fill: auto; }
 
 .posizione { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .posizione select { width: auto; padding: 2px 4px; font-size: 12px; }

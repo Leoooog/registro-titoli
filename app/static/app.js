@@ -257,9 +257,10 @@ async function apri(titolo) {
 
 // ------------------------------------------------------------ documenti in più parti
 function bottoniOrdine(i, n) {
+  const elimina = `<button type="button" data-az="togli" data-i="${i}" title="Elimina documento">×</button>`;
+  if (n === 1) return elimina; // un solo documento: niente da riordinare
   return `<button type="button" data-az="su" data-i="${i}" ${i === 0 ? 'disabled' : ''} title="Sposta su">↑</button>` +
-    `<button type="button" data-az="giu" data-i="${i}" ${i === n - 1 ? 'disabled' : ''} title="Sposta giù">↓</button>` +
-    `<button type="button" data-az="togli" data-i="${i}" title="Togli">×</button>`;
+    `<button type="button" data-az="giu" data-i="${i}" ${i === n - 1 ? 'disabled' : ''} title="Sposta giù">↓</button>` + elimina;
 }
 
 function sposta(lista, i, az) {
@@ -276,7 +277,7 @@ function disegnaDocumento() {
   else $('#m-doc-attuale').innerHTML = `PDF del titolo: <a href="/api/titoli/${t.id}/documento" target="_blank">${esc(t.file)}</a>` +
     (stato.parti.length > 1 ? `, unione di ${stato.parti.length} documenti:` : '');
   const n = stato.parti.length;
-  $('#m-parti').innerHTML = n > 1 || (n === 1 && stato.nuovi.length) ? stato.parti.map((p, i) => `<li><div class="riga-parte">
+  $('#m-parti').innerHTML = n ? stato.parti.map((p, i) => `<li><div class="riga-parte">
     <a class="nome" href="/api/titoli/${t.id}/parti/${encodeURIComponent(p.nome)}" target="_blank" title="${esc(p.nome)}">${esc(p.nome.replace(/^\d+ - /, ''))}</a>
     <span class="pag">${p.pagine ?? '?'} pag.</span>${bottoniOrdine(i, n)}</div></li>`).join('') : '';
   $('#m-sostituisci-riga').hidden = !(n && stato.nuovi.length);
@@ -287,7 +288,7 @@ async function modificaParti(ev) {
   if (!b) return;
   const i = +b.dataset.i, az = b.dataset.az;
   const nome = stato.parti[i].nome.replace(/^\d+ - /, '');
-  if (az === 'togli' && !confirm(`Togliere "${nome}" dal PDF del titolo?\nIl file viene spostato in _Sostituiti/.`)) return;
+  if (az === 'togli' && !confirm(`Eliminare "${nome}" dal titolo?\nUna copia resta in _Sostituiti/.`)) return;
   try {
     const ordine = sposta(stato.parti, i, az).map(p => p.nome);
     const t = await api(`/api/titoli/${stato.corrente.id}/parti`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ordine }) });
@@ -295,7 +296,7 @@ async function modificaParti(ev) {
     stato.parti = t.documento_presente ? await api(`/api/titoli/${t.id}/parti`) : [];
     disegnaDocumento();
     await carica();
-    toast(`${t.id}: PDF ricombinato. Ricorda di rigenerare il fascicolo.`);
+    toast(`${t.id}: ${az === 'togli' ? 'documento eliminato' : 'PDF ricombinato'}. Ricorda di rigenerare il fascicolo.`);
   } catch (e) { $('#m-errore').textContent = e.message; }
 }
 

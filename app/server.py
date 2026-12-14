@@ -269,6 +269,13 @@ def pagine_pdf(p):
     return int(m.group(1)) if m else None
 
 
+def pagine_se_possibile(p):
+    try:
+        return pagine_pdf(p)
+    except (RuntimeError, FileNotFoundError):
+        return None
+
+
 def combina(con, row, nome=None):
     """Ricrea il PDF combinato del titolo dalle sue parti e aggiorna il database."""
     parti = elenco_parti(row)
@@ -697,7 +704,7 @@ class Handler(BaseHTTPRequestHandler):
                     return self.errore(404, 'Titolo non trovato')
                 elenco = elenco_parti(r)
                 if len(parti) == 4:
-                    return self.invia(200, [{'nome': p.name, 'pagine': pagine_pdf(p)} for p in elenco])
+                    return self.invia(200, [{'nome': p.name, 'pagine': pagine_se_possibile(p)} for p in elenco])
                 p = next((x for x in elenco if x.name == urllib.parse.unquote(parti[4])), None)
                 if not p:
                     return self.errore(404, 'Parte non trovata')
