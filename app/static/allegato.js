@@ -249,7 +249,22 @@ function documento() {
   const didattici = per('Insegnamento');
   const campo = (v, n) => v ? V(v) : VUOTO(n);
   // una sezione senza titoli non compare (tranne b, che resta con "nessuno")
-  const sezione = (nome, voci) => voci.length ? `<p class="sezione">${nome}</p>\n  <ul class="trattini">\n    ${voci.join('\n    ')}\n  </ul>` : '';
+  const sezioni = [
+    ['a) Titoli accademici:', [...per('Diploma vecchio ordinamento').map(bloccoDiplomaVO), ...diplomi.map(bloccoDiploma)]],
+    ['b) Titoli didattici:', didattici.length ? didattici.map(bloccoInsegnamento) : ['<li>nessuno.</li>']],
+    ['c) Titoli professionali:', [
+      ...studio(sel, 'inizio'),
+      ...per('Servizio banda militare').map(bloccoServizio),
+      ...sel.filter(t => t.tipo in BLOCCHI_PRO).map(t => BLOCCHI_PRO[t.tipo](t)),
+      ...ALTRE_VOCI.flatMap(tipo => per(tipo).map(BLOCCHI_ALTRI[tipo])),
+      ...studio(sel, 'fine'),
+    ]],
+  ].filter(([, voci]) => voci.length);
+  const titoletto = nome => `<p class="sezione">${nome}</p>`;
+  const elenco = (voci, classe = '') => `<ul class="trattini${classe}">\n    ${voci.join('\n    ')}\n  </ul>`;
+  // l'ultima voce e la firma stanno sempre sulla stessa pagina, così la firma non resta mai da sola
+  const [ultimoNome, ultimeVoci] = sezioni.pop();
+  const prima = ultimeVoci.slice(0, -1);
 
   return `
   <p class="destra">Allegato F</p>
@@ -262,19 +277,16 @@ function documento() {
   <p class="titolo">DICHIARA</p>
   <p>di essere in possesso dei seguenti titoli di merito conseguiti alla data di scadenza del termine ultimo per la presentazione delle domande di partecipazione al concorso e validi agli effetti della valutazione di merito:</p>
 
-  ${sezione('a) Titoli accademici:', [...per('Diploma vecchio ordinamento').map(bloccoDiplomaVO), ...diplomi.map(bloccoDiploma)])}
-  ${sezione('b) Titoli didattici:', didattici.length ? didattici.map(bloccoInsegnamento) : ['<li>nessuno.</li>'])}
-  ${sezione('c) Titoli professionali:', [
-    ...studio(sel, 'inizio'),
-    ...per('Servizio banda militare').map(bloccoServizio),
-    ...sel.filter(t => t.tipo in BLOCCHI_PRO).map(t => BLOCCHI_PRO[t.tipo](t)),
-    ...ALTRE_VOCI.flatMap(tipo => per(tipo).map(BLOCCHI_ALTRI[tipo])),
-    ...studio(sel, 'fine'),
-  ])}
+  ${sezioni.map(([nome, voci]) => titoletto(nome) + elenco(voci)).join('\n  ')}
+  ${prima.length ? titoletto(ultimoNome) + elenco(prima, ' continua') : ''}
 
+  <div class="insieme">
+  ${prima.length ? '' : titoletto(ultimoNome)}
+  ${elenco(ultimeVoci.slice(-1))}
   <div class="firma">
     <p>${campo(imp.luogo_firma, 21)}, ${VUOTO(16)}<br><span class="didascalia">(luogo) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (data)</span></p>
     <p class="destra">${VUOTO(46)}<br><span class="didascalia">(Firma leggibile del dichiarante)</span></p>
+  </div>
   </div>`;
 }
 
@@ -292,6 +304,8 @@ const DOC_CSS = `
 .doc .v { text-decoration: underline; }
 .doc .vuoto { letter-spacing: -0.5pt; }
 .doc .firma { margin-top: 28pt; display: flex; justify-content: space-between; align-items: flex-end; break-inside: avoid; }
+.doc .insieme { break-inside: avoid; }
+.doc ul.trattini.continua { margin-bottom: 0; }
 .doc .firma p { margin: 0; }
 .doc .didascalia { font-size: 10pt; }
 `;
